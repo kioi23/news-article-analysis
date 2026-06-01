@@ -104,22 +104,59 @@ def count_sentences(text):
 
 running = True
 
-while running:
-#  This is the main loop of the program that displays a menu to the user and processes their choice. The user can choose to analyze an article or exit the program.
-    print("\nNews Article Analyzer")
-    print("1. Analyze Article")
-    print("2. Exit")
+def main():
+    running = True
 
-    choice = input("Enter choice: ")
+    while running:
+        print("\nNews Article Analyzer")
+        print("1. Analyze Article")
+        print("2. Exit")
 
-    if choice == "1":
-        running = False
+        choice = input("Enter choice: ")
 
-    elif choice == "2":
-        print("Goodbye!")
-        exit()
+        if choice == "1":
+            file_name = input("Enter article file name: ")
 
-    else:
-        print("Invalid choice.")
+            try:
+                article_text = load_article(file_name)
+
+                print("\n--- Analysis Results ---")
+                print("Most common word:",
+                      identify_most_common_word(article_text))
+
+                print("Average word length:",
+                      calculate_average_word_length(article_text))
+
+                print("Paragraph count:",
+                      count_paragraphs(article_text))
+
+                print("Sentence count:",
+                      count_sentences(article_text))
+
+                search_word = input(
+                    "Enter a word to search for: "
+                )
+
+                occurrences = count_specific_word(
+                    article_text,
+                    search_word
+                )
+
+                print(
+                    f"'{search_word}' appears "
+                    f"{occurrences} times."
+                )
+
+            except FileNotFoundError:
+                print("File not found.")
+
+        elif choice == "2":
+            print("Goodbye!")
+            running = False
+
+        else:
+            print("Invalid choice.")
 
 
+if __name__ == "__main__":
+    main()
